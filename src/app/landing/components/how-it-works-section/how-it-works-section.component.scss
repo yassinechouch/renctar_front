@@ -1,0 +1,60 @@
+.how-it-works {
+  padding: 5rem 0;
+  background: #0B0B0B;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 3rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  
+  .gold {
+    color: #D4AF37;
+  }
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  
+  .step {
+    flex: 1;
+    min-width: 250px;
+    text-align: center;
+    padding: 2rem;
+    background: #111827;
+    border-radius: 1rem;
+    
+    .step-icon {
+      font-size: 3rem;
+      color: #D4AF37;
+      margin-bottom: 1rem;
+    }
+    
+    h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: #FFFFFF;
+    }
+    
+    p {
+      color: #9CA3AF;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 2rem;
+  }
+}

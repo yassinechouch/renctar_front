@@ -1,0 +1,70 @@
+<div class="vehicle-list">
+  <div class="list-header">
+    <h2>Gestion des véhicules</h2>
+    <div class="actions">
+      <a routerLink="/partner/vehicles/add" class="btn-primary">
+        <i class="fas fa-plus"></i> Ajouter un véhicule
+      </a>
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Rechercher..." [(ngModel)]="searchTerm" (input)="filterVehicles()">
+      </div>
+    </div>
+  </div>
+
+  <!-- Cartes statistiques -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-car"></i></div>
+      <div class="stat-info">
+        <h3>Total véhicules</h3>
+        <p>{{ stats.total }}</p>
+      </div>
+    </div>
+    <div class="stat-card warning">
+      <div class="stat-icon"><i class="fas fa-tools"></i></div>
+      <div class="stat-info">
+        <h3>En maintenance</h3>
+        <p>{{ stats.maintenance }}</p>
+      </div>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-icon"><i class="fas fa-key"></i></div>
+      <div class="stat-info">
+        <h3>Véhicules loués</h3>
+        <p>{{ stats.rented }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tableau -->
+  <div class="table-container">
+    <table class="modern-table">
+      <thead>
+        <tr>
+          <th>Photo</th>
+          <th>Marque/Modèle</th>
+          <th>Immatriculation</th>
+          <th>Prix/jour</th>
+          <th>Disponibilité</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let v of filteredVehicles">
+          <td class="photo-cell"><img [src]="v.photo" class="vehicle-thumb" alt="Photo"></td>
+          <td><strong>{{ v.brand }}</strong> {{ v.model }}</td>
+          <td>{{ v.plate }}</td>
+          <td>{{ v.price }} TND</td>
+          <td><span class="badge" [ngClass]="getAvailabilityClass(v.availability)">{{ v.availability }}</span></td>
+          <td><span class="status-badge" [ngClass]="getStatusClass(v.status)">{{ v.status }}</span></td>
+          <td class="actions-cell">
+            <a [routerLink]="['/partner/vehicles/edit', v.id]" class="action-btn" title="Modifier"><i class="fas fa-edit"></i></a>
+            <button class="action-btn delete" (click)="deleteVehicle(v.id)" title="Supprimer"><i class="fas fa-trash-alt"></i></button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

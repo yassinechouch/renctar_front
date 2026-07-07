@@ -1,0 +1,27 @@
+<section class="categories">
+  <div class="container">
+    <!-- En-tête avec animation -->
+    <div class="section-header animate-on-scroll">
+      <span class="section-badge">Catégories</span>
+      <h2 class="section-title">Nos <span class="gold">catégories</span></h2>
+      <p class="section-subtitle">Choisissez parmi notre large gamme de véhicules</p>
+    </div>
+    
+    <div class="categories-grid">
+      <div class="category-card" *ngFor="let cat of categories; let i = index" 
+           [style.animation-delay]="i * 0.1 + 's'">
+        <div class="category-img">
+          <img [src]="cat.image" [alt]="cat.name" loading="lazy">
+          <div class="category-overlay">
+            <div class="category-icon-wrapper">
+              <i class="fas" [class]="cat.icon"></i>
+            </div>
+            <h3>{{ cat.name }}</h3>
+            <span class="category-count">{{ cat.count }} véhicules</span>
+          </div>
+        </div>
+        <div class="category-hover-effect"></div>
+      </div>
+    </div>
+  </div>
+</section>

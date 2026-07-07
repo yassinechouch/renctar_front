@@ -1,0 +1,80 @@
+<div class="dashboard-overview">
+  <div class="page-header">
+    <h1>Dashboard</h1>
+   
+  </div>
+
+  <!-- Cartes statistiques -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-car"></i></div>
+      <div class="stat-info">
+        <h3>Total véhicules</h3>
+        <p class="stat-number">{{ stats.totalVehicles }}</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+      <div class="stat-info">
+        <h3>Véhicules disponibles</h3>
+        <p class="stat-number">{{ stats.available }}</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-key"></i></div>
+      <div class="stat-info">
+        <h3>Véhicules loués</h3>
+        <p class="stat-number">{{ stats.rented }}</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+      <div class="stat-info">
+        <h3>Réservations actives</h3>
+        <p class="stat-number">{{ stats.pendingBookings }}</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+      <div class="stat-info">
+        <h3>Revenus du mois</h3>
+        <p class="stat-number">{{ stats.monthlyRevenue }} TND</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Graphiques (simulation sans librairie externe) -->
+  <div class="charts-row">
+    <div class="chart-card">
+      <h3>Revenus mensuels (TND)</h3>
+      <div class="bar-chart">
+        <div class="bar" *ngFor="let value of monthlyRevenueData; let i = index" [style.height.%]="value / 130">
+          <span class="bar-value">{{ value }}</span>
+          <span class="bar-label">{{ months[i] }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Réservations par semaine</h3>
+      <div class="placeholder-chart">
+        <p>Graphique à intégrer avec Chart.js ou ngx-charts</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activités récentes -->
+  <div class="recent-activities">
+    <h3>Activités récentes</h3>
+    <div class="activity-list">
+      <div class="activity-item" *ngFor="let act of recentActivities">
+        <div class="activity-icon" [class]="act.type">
+          <i class="fas" [class]="act.icon"></i>
+        </div>
+        <div class="activity-content">
+          <p>{{ act.message }}</p>
+          <span class="activity-time">{{ act.time }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

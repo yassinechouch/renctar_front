@@ -1,0 +1,17 @@
+<section class="faq">
+  <div class="container">
+    <h2 class="section-title">Questions <span class="gold">fréquentes</span></h2>
+    <div class="faq-grid">
+      <div class="faq-item" *ngFor="let faq of faqs">
+        <div class="faq-question" (click)="toggleFaq(faq)">
+          <i class="fas fa-question-circle"></i>
+          <h3>{{ faq.q }}</h3>
+          <i class="fas" [class]="faq.open ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+        </div>
+        <div class="faq-answer" [class.open]="faq.open">
+          <p>{{ faq.a }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

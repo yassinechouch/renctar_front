@@ -1,0 +1,12 @@
+<section class="reasons">
+  <div class="container">
+    <h2 class="section-title">Pourquoi choisir <span class="gold">CarRent ?</span></h2>
+    <div class="reasons-grid">
+      <div class="reason-card" *ngFor="let r of reasons">
+        <div class="reason-icon"><i class="fas" [class]="r.icon"></i></div>
+        <h3>{{ r.title }}</h3>
+        <p>{{ r.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>

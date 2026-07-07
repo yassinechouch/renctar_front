@@ -1,0 +1,551 @@
+$gold: #D4AF37;
+$gold-dark: #B4942E;
+$gold-light: #F3E5AB;
+$black-deep: #0A0A0A;
+$white: #FFFFFF;
+$error: #E74C3C;
+$success: #2ECC71;
+$glass-bg: rgba(10, 10, 10, 0.65);
+$glass-border: rgba(212, 175, 55, 0.25);
+
+.login-wrapper {
+  min-height: 100vh;
+  background: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat fixed;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    z-index: 1;
+  }
+}
+
+.login-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem;
+  width: 100%;
+}
+
+.login-card {
+  background: $glass-bg;
+  backdrop-filter: blur(15px);
+  border-radius: 2rem;
+  padding: 2.8rem;
+  width: 100%;
+  max-width: 500px;
+  border: 1px solid $glass-border;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(212, 175, 55, 0.1);
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.4s;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(212, 175, 55, 0.3);
+  }
+}
+
+.logo-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+  
+  .logo-icon {
+    background: linear-gradient(135deg, $gold, $gold-dark);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+    animation: pulseGlow 2s ease-in-out infinite;
+    
+    i {
+      font-size: 1.8rem;
+      color: $black-deep;
+    }
+  }
+  
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, $white, $gold-light);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(212, 175, 55, 0.6);
+  }
+}
+
+.welcome-text {
+  text-align: center;
+  margin-bottom: 2rem;
+  
+  h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: $white;
+    margin-bottom: 0.5rem;
+  }
+  
+  p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+  }
+}
+
+.error-banner {
+  background: rgba(231, 76, 60, 0.2);
+  border: 1px solid rgba(231, 76, 60, 0.3);
+  border-radius: 1rem;
+  padding: 0.8rem 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: $error;
+  
+  i {
+    font-size: 1.2rem;
+  }
+  
+  span {
+    font-size: 0.9rem;
+  }
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 1.8rem;
+  
+  .input-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.4);
+    transition: color 0.3s;
+  }
+  
+  input {
+    width: 100%;
+    padding: 0.9rem 1rem 0.9rem 2.8rem;
+    background: rgba(20, 20, 20, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    color: $white;
+    font-size: 1rem;
+    transition: all 0.3s;
+    
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.3);
+    }
+    
+    &:focus {
+      outline: none;
+      border-color: $gold;
+      background: rgba(20, 20, 20, 0.95);
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.15);
+      
+      + .input-icon {
+        color: $gold;
+      }
+    }
+    
+    &.is-invalid {
+      border-color: $error;
+      box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.15);
+      
+      &:focus {
+        border-color: $error;
+        box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.2);
+      }
+    }
+  }
+  
+  .password-toggle {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.4);
+    transition: color 0.3s;
+    
+    &:hover {
+      color: $gold;
+    }
+  }
+  
+  .error-message {
+    font-size: 0.75rem;
+    color: $error;
+    margin-top: 0.4rem;
+    padding-left: 0.5rem;
+    
+    span {
+      display: block;
+    }
+  }
+}
+
+.options-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.custom-checkbox {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.8);
+  position: relative;
+  user-select: none;
+  
+  input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+  }
+  
+  .checkmark {
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    margin-right: 0.6rem;
+    flex-shrink: 0;
+    transition: all 0.3s;
+    position: relative;
+    
+    &::after {
+      content: '\f00c';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      font-size: 11px;
+      color: $black-deep;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+  }
+  
+  input:checked ~ .checkmark {
+    background: $gold;
+    border-color: $gold;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    
+    &::after {
+      opacity: 1;
+    }
+  }
+  
+  &:hover input:checked ~ .checkmark {
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+  }
+}
+
+.forgot-link {
+  color: $gold;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: all 0.3s;
+  
+  &:hover {
+    color: $gold-light;
+    text-decoration: underline;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+  }
+}
+
+.login-btn {
+  width: 100%;
+  padding: 0.9rem;
+  background: linear-gradient(135deg, $gold, $gold-dark);
+  border: none;
+  border-radius: 1rem;
+  color: $black-deep;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+  }
+  
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+    background: linear-gradient(135deg, $gold-light, $gold);
+    
+    &::before {
+      left: 100%;
+    }
+  }
+  
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  .spinner {
+    width: 22px;
+    height: 22px;
+    border: 3px solid $black-deep;
+    border-top: 3px solid transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.separator {
+  text-align: center;
+  margin: 2rem 0;
+  position: relative;
+  
+  span {
+    background: $glass-bg;
+    padding: 0 1rem;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.8rem;
+    position: relative;
+    z-index: 1;
+  }
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 0;
+  }
+}
+
+.social-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  
+  .social-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.7rem;
+    background: rgba(30, 30, 30, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    color: $white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    
+    &:hover {
+      background: rgba(212, 175, 55, 0.15);
+      border-color: $gold;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    
+    &.google:hover {
+      border-color: #DB4437;
+      background: rgba(219, 68, 55, 0.15);
+    }
+    
+    &.facebook:hover {
+      border-color: #4267B2;
+      background: rgba(66, 103, 178, 0.15);
+    }
+    
+    i {
+      font-size: 1.1rem;
+    }
+  }
+}
+
+.register-section {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  
+  p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+  }
+  
+  .register-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: transparent;
+    color: $gold;
+    text-decoration: none;
+    padding: 0.6rem 1.8rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    border: 2px solid $gold;
+    
+    &:hover {
+      background: $gold;
+      color: $black-deep;
+      transform: translateX(5px) translateY(-2px);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+      
+      i {
+        transform: translateX(4px);
+      }
+    }
+    
+    i {
+      transition: transform 0.3s;
+    }
+  }
+}
+
+// Animations
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-card {
+  animation: fadeIn 0.6s ease forwards;
+}
+
+// Responsive
+@media (max-width: 640px) {
+  .login-card {
+    padding: 1.8rem;
+    max-width: 95%;
+  }
+  
+  .logo-area {
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      
+      i {
+        font-size: 1.5rem;
+      }
+    }
+    
+    h1 {
+      font-size: 1.6rem;
+    }
+  }
+  
+  .welcome-text {
+    h2 {
+      font-size: 1.5rem;
+    }
+  }
+  
+  .options-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+  
+  .social-buttons {
+    flex-direction: column;
+    
+    .social-btn {
+      padding: 0.8rem;
+    }
+  }
+  
+  .register-link {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .login-card {
+    padding: 1.2rem;
+  }
+  
+  .input-group {
+    input {
+      padding: 0.7rem 1rem 0.7rem 2.5rem;
+      font-size: 0.9rem;
+    }
+  }
+  
+  .login-btn {
+    padding: 0.7rem;
+    font-size: 0.9rem;
+  }
+}

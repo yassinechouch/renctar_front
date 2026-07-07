@@ -1,0 +1,18 @@
+<section class="testimonials">
+  <div class="container">
+    <h2 class="section-title">Ce que <span class="gold">nos clients</span> disent</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card" *ngFor="let t of testimonials">
+        <div class="testimonial-img">
+          <img [src]="t.image" [alt]="t.name">
+        </div>
+        <div class="testimonial-stars">
+          <i class="fas fa-star" *ngFor="let s of [].constructor(t.rating)"></i>
+        </div>
+        <p>"{{ t.text }}"</p>
+        <h4>{{ t.name }}</h4>
+        <span>{{ t.role }}</span>
+      </div>
+    </div>
+  </div>
+</section>

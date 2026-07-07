@@ -1,0 +1,30 @@
+<nav class="navbar" [class.scrolled]="isNavbarScrolled">
+  <div class="nav-container">
+    <div class="nav-left">
+      <a routerLink="/" class="logo">
+        <i class="fas fa-car-side"></i>
+        <span>CarRent</span>
+      </a>
+    </div>
+
+    <div class="nav-center">
+      <ul class="nav-links">
+        <li><a routerLink="/">Accueil</a></li>
+        <li><a href="#vehicules">Véhicules</a></li>
+        <li><a href="#how-it-works">Comment ça marche</a></li>
+        <li><a href="#partners">Partenaires</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="nav-right">
+      <a routerLink="/auth/login" class="nav-link">Connexion</a>
+      <a routerLink="/auth/register-client" class="nav-link">Inscription</a>
+      <button class="btn-primary" (click)="goToPartnerRegister()">Devenir partenaire</button>
+    </div>
+
+    <div class="menu-toggle">
+      <i class="fas fa-bars"></i>
+    </div>
+  </div>
+</nav>

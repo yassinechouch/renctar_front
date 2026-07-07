@@ -1,0 +1,18 @@
+<section class="partner-section">
+  <div class="partner-overlay"></div>
+  <div class="partner-content">
+    <div class="partner-text">
+      <h2>Vous possédez une agence de location ?</h2>
+      <p>Publiez votre flotte, recevez plus de réservations et développez votre activité.</p>
+      <ul class="partner-benefits">
+        <li *ngFor="let benefit of benefits">
+          <i class="fas" [class]="benefit.icon"></i> {{ benefit.label }}
+        </li>
+      </ul>
+      <a routerLink="/register" [queryParams]="{ type: 'partner' }" class="btn-primary">Rejoindre le réseau partenaire</a>
+    </div>
+    <div class="partner-image">
+      <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&auto=format" alt="Agence">
+    </div>
+  </div>
+</section>

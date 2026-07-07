@@ -1,0 +1,16 @@
+<aside class="sidebar">
+  <div class="logo-area">
+    <i class="fas fa-car-side"></i>
+    <span>CarRent Partner</span>
+  </div>
+  <nav class="sidebar-nav">
+    <ul>
+      <li *ngFor="let item of menuItems">
+        <a [routerLink]="item.route" routerLinkActive="active">
+          <i [class]="item.icon"></i>
+          <span>{{ item.label }}</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</aside>

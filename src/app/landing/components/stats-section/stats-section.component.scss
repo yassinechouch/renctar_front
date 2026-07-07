@@ -1,0 +1,32 @@
+.stats-section {
+  padding: 5rem 0;
+  background: #0B0B0B;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  text-align: center;
+  
+  .stat-item {
+    .stat-number {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #D4AF37;
+    }
+    
+    .stat-label {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #D1D5DB;
+    }
+  }
+}

@@ -1,0 +1,149 @@
+$gold: #D4AF37;
+$bg-dark: #111827;
+$border: #1E293B;
+$error: #EF4444;
+$warning: #F59E0B;
+
+.vehicle-list {
+  .list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+    h2 {
+      color: white;
+      font-size: 1.5rem;
+      margin: 0;
+    }
+    .actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      .btn-primary {
+        background: $gold;
+        color: black;
+        padding: 0.5rem 1rem;
+        border-radius: 2rem;
+        text-decoration: none;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: 0.2s;
+        &:hover { background: #e6c44d; transform: translateY(-2px); }
+      }
+      .search-box {
+        background: #1E293B;
+        border-radius: 2rem;
+        padding: 0.4rem 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        i { color: $gold; }
+        input {
+          background: transparent;
+          border: none;
+          color: white;
+          outline: none;
+          width: 200px;
+        }
+      }
+    }
+  }
+
+  /* Cartes statistiques */
+  .stats-grid {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .stat-card {
+    background: $bg-dark;
+    border-radius: 1rem;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid $border;
+    flex: 1;
+    min-width: 180px;
+    transition: transform 0.2s;
+    &:hover {
+      transform: translateY(-4px);
+    }
+    .stat-icon i {
+      font-size: 2rem;
+      color: $gold;
+    }
+    .stat-info h3 {
+      color: #94A3B8;
+      font-size: 0.8rem;
+      margin: 0;
+    }
+    .stat-info p {
+      color: white;
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin: 0;
+    }
+    &.warning .stat-icon i {
+      color: $warning;
+    }
+    &.danger .stat-icon i {
+      color: $error;
+    }
+  }
+
+  /* Tableau */
+  .table-container {
+    background: $bg-dark;
+    border-radius: 1rem;
+    overflow-x: auto;
+    .modern-table {
+      width: 100%;
+      border-collapse: collapse;
+      th, td {
+        padding: 1rem;
+        text-align: left;
+        color: white;
+        border-bottom: 1px solid $border;
+      }
+      th { background: #0F172A; color: #94A3B8; font-weight: 500; }
+      .vehicle-thumb {
+        width: 60px;
+        height: 40px;
+        object-fit: cover;
+        border-radius: 0.5rem;
+      }
+      .badge, .status-badge {
+        display: inline-block;
+        padding: 0.2rem 0.6rem;
+        border-radius: 1rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+      .badge.available { background: #10B981; }
+      .badge.rented { background: $warning; }
+      .badge.maintenance { background: $error; }
+      .status-active { background: #10B981; }
+      .status-inactive { background: #6B7280; }
+      .actions-cell {
+        display: flex;
+        gap: 0.5rem;
+        .action-btn {
+          background: transparent;
+          border: none;
+          color: #94A3B8;
+          cursor: pointer;
+          font-size: 1.1rem;
+          transition: 0.2s;
+          &:hover { color: $gold; }
+          &.delete:hover { color: $error; }
+        }
+      }
+    }
+  }
+}

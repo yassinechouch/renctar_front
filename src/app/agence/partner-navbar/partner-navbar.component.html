@@ -1,0 +1,41 @@
+<nav class="partner-navbar">
+  <div class="nav-left">
+    <div class="agency-info">
+      <i class="fas fa-car-side"></i>
+      <span>{{ agencyName }}</span>
+    </div>
+  </div>
+
+  <div class="nav-center">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input 
+        type="text" 
+        placeholder="Rechercher un véhicule, client..." 
+        (input)="onSearch($event)">
+    </div>
+  </div>
+
+  <div class="nav-right">
+    <div class="profile-menu" (click)="toggleProfileMenu()">
+      <div class="avatar">
+        <i class="fas fa-user"></i>
+      </div>
+      <span class="agency-name">{{ agencyName }}</span>
+      <i class="fas fa-chevron-down" [class.rotated]="showProfileMenu"></i>
+    </div>
+
+    <!-- Dropdown menu -->
+    <div class="dropdown-menu" *ngIf="showProfileMenu">
+      <div class="dropdown-item" (click)="goToProfile()">
+        <i class="fas fa-user-cog"></i>
+        <span>Mon Profil</span>
+      </div>
+      <div class="dropdown-divider"></div>
+      <div class="dropdown-item logout" (click)="logout()">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Déconnexion</span>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,14 @@
+<div class="partner-layout">
+  <!-- Navbar -->
+  <app-partner-navbar [agencyName]="agencyName"></app-partner-navbar>
+  
+  <div class="main-wrapper">
+    <!-- Sidebar -->
+    <app-sidebar (logout)="onLogout()"></app-sidebar>
+    
+    <!-- Contenu principal -->
+    <div class="content-area">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

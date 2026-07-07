@@ -1,0 +1,46 @@
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-col">
+      <div class="footer-logo">
+        <i class="fas fa-car-side"></i>
+        <span>CarRent</span>
+      </div>
+      <p>Plateforme intelligente de location de voitures en Tunisie.</p>
+      <div class="social-links">
+        <a href="#" *ngFor="let social of socialLinks">
+          <i class="fab" [class]="social.icon"></i>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Liens rapides</h4>
+      <ul>
+        <li *ngFor="let link of quickLinks">
+          <a [routerLink]="link.path" *ngIf="link.isRouterLink; else hrefLink">{{ link.label }}</a>
+          <ng-template #hrefLink>
+            <a [href]="link.path">{{ link.label }}</a>
+          </ng-template>
+        </li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li *ngFor="let contact of contacts">
+          <i class="fas" [class]="contact.icon"></i> {{ contact.value }}
+        </li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Légal</h4>
+      <ul>
+        <li *ngFor="let legal of legalLinks">
+          <a [href]="legal.path">{{ legal.label }}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 CarRent. Tous droits réservés.</p>
+  </div>
+</footer>

@@ -1,0 +1,338 @@
+<div class="register-wrapper">
+  <!-- Logo en avant-plan -->
+  <div class="header-logo">
+    <a routerLink="/" class="logo-link">
+      <div class="logo-icon">
+        <i class="fas fa-car-side"></i>
+      </div>
+      <span class="logo-text">CarRent</span>
+    </a>
+  </div>
+
+  <div class="register-container">
+    <div class="register-card">
+      <!-- Sélecteur de type de compte -->
+      <div class="role-selector">
+        <button type="button" class="role-btn" [class.active]="userType === 'client'" (click)="setUserType('client')">
+          <i class="fas fa-user"></i> Client
+        </button>
+        <button type="button" class="role-btn" [class.active]="userType === 'partner'" (click)="setUserType('partner')">
+          <i class="fas fa-building"></i> Partenaire
+        </button>
+      </div>
+
+      <!-- Message d'erreur -->
+      <div class="error-banner" *ngIf="errorMessage">
+        <i class="fas fa-exclamation-circle"></i>
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      <!-- ================= FORMULAIRE CLIENT ================= -->
+      <form *ngIf="userType === 'client'" [formGroup]="clientForm" (ngSubmit)="onSubmit()">
+        <div class="form-section">
+          <!-- Prénom & Nom -->
+          <div class="row-2cols">
+            <div class="input-group">
+              <div class="input-icon"><i class="fas fa-user"></i></div>
+              <input 
+                type="text" 
+                formControlName="firstName" 
+                placeholder="Prénom"
+                [class.is-invalid]="clientFirstName?.invalid && clientFirstName?.touched">
+              <div class="error-message" *ngIf="clientFirstName?.invalid && clientFirstName?.touched">
+                <span *ngIf="clientFirstName?.errors?.['required']">Prénom requis</span>
+                <span *ngIf="clientFirstName?.errors?.['minlength']">Minimum 2 caractères</span>
+              </div>
+            </div>
+            <div class="input-group">
+              <div class="input-icon"><i class="fas fa-user"></i></div>
+              <input 
+                type="text" 
+                formControlName="lastName" 
+                placeholder="Nom"
+                [class.is-invalid]="clientLastName?.invalid && clientLastName?.touched">
+              <div class="error-message" *ngIf="clientLastName?.invalid && clientLastName?.touched">
+                <span *ngIf="clientLastName?.errors?.['required']">Nom requis</span>
+                <span *ngIf="clientLastName?.errors?.['minlength']">Minimum 2 caractères</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="input-group">
+            <div class="input-icon"><i class="fas fa-envelope"></i></div>
+            <input 
+              type="email" 
+              formControlName="email" 
+              placeholder="Email"
+              [class.is-invalid]="clientEmail?.invalid && clientEmail?.touched">
+            <div class="error-message" *ngIf="clientEmail?.invalid && clientEmail?.touched">
+              <span *ngIf="clientEmail?.errors?.['required']">Email requis</span>
+              <span *ngIf="clientEmail?.errors?.['email']">Email valide requis</span>
+            </div>
+          </div>
+
+          <!-- Mot de passe -->
+          <div class="input-group">
+            <div class="input-icon"><i class="fas fa-lock"></i></div>
+            <input 
+              [type]="showPassword ? 'text' : 'password'" 
+              formControlName="password" 
+              placeholder="Mot de passe (min 6 caractères)"
+              [class.is-invalid]="clientPassword?.invalid && clientPassword?.touched">
+            <div class="password-toggle" (click)="togglePasswordVisibility()">
+              <i [class]="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+            </div>
+            <div class="error-message" *ngIf="clientPassword?.invalid && clientPassword?.touched">
+              <span *ngIf="clientPassword?.errors?.['required']">Mot de passe requis</span>
+              <span *ngIf="clientPassword?.errors?.['minlength']">Minimum 6 caractères</span>
+            </div>
+          </div>
+
+          <!-- Confirmer mot de passe -->
+          <div class="input-group">
+            <div class="input-icon"><i class="fas fa-lock"></i></div>
+            <input 
+              [type]="showConfirmPassword ? 'text' : 'password'" 
+              formControlName="confirmPassword" 
+              placeholder="Confirmer le mot de passe"
+              [class.is-invalid]="clientForm.hasError('mismatch') && clientConfirmPassword?.touched">
+            <div class="password-toggle" (click)="toggleConfirmPasswordVisibility()">
+              <i [class]="showConfirmPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+            </div>
+            <div class="error-message" *ngIf="clientForm.hasError('mismatch') && clientConfirmPassword?.touched">
+              <span>Les mots de passe ne correspondent pas</span>
+            </div>
+          </div>
+
+          <!-- Téléphone -->
+          <div class="input-group">
+            <div class="input-icon"><i class="fas fa-phone"></i></div>
+            <input 
+              type="tel" 
+              formControlName="phone" 
+              placeholder="Numéro de téléphone"
+              [class.is-invalid]="clientPhone?.invalid && clientPhone?.touched">
+            <div class="error-message" *ngIf="clientPhone?.invalid && clientPhone?.touched">
+              <span *ngIf="clientPhone?.errors?.['required']">Téléphone requis</span>
+              <span *ngIf="clientPhone?.errors?.['pattern']">8 chiffres minimum</span>
+            </div>
+          </div>
+
+          <!-- Adresse -->
+          <div class="input-group">
+            <div class="input-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <input 
+              type="text" 
+              formControlName="address" 
+              placeholder="Adresse complète"
+              [class.is-invalid]="clientAddress?.invalid && clientAddress?.touched">
+            <div class="error-message" *ngIf="clientAddress?.invalid && clientAddress?.touched">
+              <span *ngIf="clientAddress?.errors?.['required']">Adresse requise</span>
+            </div>
+          </div>
+
+          <!-- Uploads -->
+          <div class="upload-group">
+            <label class="upload-label" *ngIf="!profilePreview()">
+              <i class="fas fa-camera"></i> Photo de profil
+              <input type="file" accept="image/*" (change)="onProfileImageSelected($event)" hidden>
+            </label>
+            <div class="image-preview" *ngIf="profilePreview()">
+              <img [src]="profilePreview()" alt="Profile preview">
+              <button type="button" class="remove-image" (click)="removeProfileImage()">
+                <i class="fas fa-times-circle"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="upload-group">
+            <label class="upload-label" *ngIf="!drivingLicensePreview()">
+              <i class="fas fa-id-card"></i> Permis de conduire
+              <input type="file" accept="image/*" (change)="onDrivingLicenseSelected($event)" hidden>
+            </label>
+            <div class="image-preview" *ngIf="drivingLicensePreview()">
+              <img [src]="drivingLicensePreview()" alt="License preview">
+              <button type="button" class="remove-image" (click)="removeDrivingLicenseImage()">
+                <i class="fas fa-times-circle"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Conditions -->
+          <div class="checkbox-group">
+            <label class="custom-checkbox">
+              <input type="checkbox" formControlName="acceptTerms">
+              <span class="checkmark"></span>
+              <span class="checkbox-label">J'accepte les <a href="#">conditions d'utilisation</a></span>
+            </label>
+            <div class="error-message" *ngIf="clientAcceptTerms?.invalid && clientAcceptTerms?.touched">
+              <span>Vous devez accepter les conditions</span>
+            </div>
+          </div>
+
+          <!-- Bouton -->
+          <button type="submit" class="register-btn" [disabled]="clientForm.invalid || isLoading">
+            <span *ngIf="!isLoading">S'inscrire</span>
+            <span *ngIf="isLoading" class="spinner"></span>
+          </button>
+        </div>
+      </form>
+
+      <!-- ================= FORMULAIRE PARTENAIRE ================= -->
+      <form *ngIf="userType === 'partner'" [formGroup]="partnerForm" (ngSubmit)="onSubmit()">
+        <div class="form-section">
+          <!-- Nom de l'agence & Propriétaire -->
+          <div class="row-2cols">
+            <div class="input-group">
+              <div class="input-icon"><i class="fas fa-store"></i></div>
+              <input 
+                type="text" 
+                formControlName="agencyName" 
+                placeholder="Nom de l'agence"
+                [class.is-invalid]="partnerAgencyName?.invalid && partnerAgencyName?.touched">
+              <div class="error-message" *ngIf="partnerAgencyName?.invalid && partnerAgencyName?.touched">
+                <span *ngIf="partnerAgencyName?.errors?.['required']">Nom de l'agence requis</span>
+              </div>
+            </div>
+            <div class="input-group">
+              <div class="input-icon"><i class="fas fa-user-tie"></i></div>
+              <input 
+                type="text" 
+                formControlName="ownerName" 
+                placeholder="Nom du propriétaire"
+                [class.is-invalid]="partnerOwnerName?.invalid && partnerOwnerName?.touched">
+              <div class="error-message" *ngIf="partnerOwnerName?.invalid && partnerOwnerName?.touched">
+                <span *ngIf="partnerOwnerName?.errors?.['required']">Nom du propriétaire requis</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="input-group">
+            <div class="input-icon"><i class="fas fa-envelope"></i></div>
+            <input 
+              type="email" 
+              formControlName="email" 
+              placeholder="Email"
+              [class.is-invalid]="partnerEmail?.invalid && partnerEmail?.touched">
+            <div class="error-message" *ngIf="partnerEmail?.invalid && partnerEmail?.touched">
+              <span *ngIf="partnerEmail?.errors?.['required']">Email requis</span>
+              <span *ngIf="partnerEmail?.errors?.['email']">Email valide requis</span>
+            </div>
+          </div>
+
+          <!-- Mot de passe -->
+          <div class="input-group">
+            <div class="input-icon"><i class="fas fa-lock"></i></div>
+            <input 
+              [type]="showPassword ? 'text' : 'password'" 
+              formControlName="password" 
+              placeholder="Mot de passe (min 6 caractères)"
+              [class.is-invalid]="partnerPassword?.invalid && partnerPassword?.touched">
+            <div class="password-toggle" (click)="togglePasswordVisibility()">
+              <i [class]="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+            </div>
+            <div class="error-message" *ngIf="partnerPassword?.invalid && partnerPassword?.touched">
+              <span *ngIf="partnerPassword?.errors?.['required']">Mot de passe requis</span>
+              <span *ngIf="partnerPassword?.errors?.['minlength']">Minimum 6 caractères</span>
+            </div>
+          </div>
+
+          <!-- Confirmer mot de passe -->
+          <div class="input-group">
+            <div class="input-icon"><i class="fas fa-lock"></i></div>
+            <input 
+              [type]="showConfirmPassword ? 'text' : 'password'" 
+              formControlName="confirmPassword" 
+              placeholder="Confirmer le mot de passe"
+              [class.is-invalid]="partnerForm.hasError('mismatch') && partnerConfirmPassword?.touched">
+            <div class="password-toggle" (click)="toggleConfirmPasswordVisibility()">
+              <i [class]="showConfirmPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+            </div>
+            <div class="error-message" *ngIf="partnerForm.hasError('mismatch') && partnerConfirmPassword?.touched">
+              <span>Les mots de passe ne correspondent pas</span>
+            </div>
+          </div>
+
+          <!-- Téléphone -->
+          <div class="input-group">
+            <div class="input-icon"><i class="fas fa-phone"></i></div>
+            <input 
+              type="tel" 
+              formControlName="phone" 
+              placeholder="Numéro de téléphone"
+              [class.is-invalid]="partnerPhone?.invalid && partnerPhone?.touched">
+            <div class="error-message" *ngIf="partnerPhone?.invalid && partnerPhone?.touched">
+              <span *ngIf="partnerPhone?.errors?.['required']">Téléphone requis</span>
+              <span *ngIf="partnerPhone?.errors?.['pattern']">8 chiffres minimum</span>
+            </div>
+          </div>
+
+          <!-- Adresse de l'agence -->
+          <div class="input-group">
+            <div class="input-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <input 
+              type="text" 
+              formControlName="agencyAddress" 
+              placeholder="Adresse de l'agence"
+              [class.is-invalid]="partnerAgencyAddress?.invalid && partnerAgencyAddress?.touched">
+            <div class="error-message" *ngIf="partnerAgencyAddress?.invalid && partnerAgencyAddress?.touched">
+              <span *ngIf="partnerAgencyAddress?.errors?.['required']">Adresse requise</span>
+            </div>
+          </div>
+
+          <!-- Numéro d'enregistrement -->
+          <div class="input-group">
+            <div class="input-icon"><i class="fas fa-registered"></i></div>
+            <input 
+              type="text" 
+              formControlName="businessRegNumber" 
+              placeholder="Numéro d'enregistrement"
+              [class.is-invalid]="partnerBusinessRegNumber?.invalid && partnerBusinessRegNumber?.touched">
+            <div class="error-message" *ngIf="partnerBusinessRegNumber?.invalid && partnerBusinessRegNumber?.touched">
+              <span *ngIf="partnerBusinessRegNumber?.errors?.['required']">Numéro d'enregistrement requis</span>
+            </div>
+          </div>
+
+          <!-- Logo -->
+          <div class="upload-group">
+            <label class="upload-label" *ngIf="!logoPreview()">
+              <i class="fas fa-image"></i> Logo de l'agence
+              <input type="file" accept="image/*" (change)="onLogoSelected($event)" hidden>
+            </label>
+            <div class="image-preview" *ngIf="logoPreview()">
+              <img [src]="logoPreview()" alt="Logo preview">
+              <button type="button" class="remove-image" (click)="removeLogo()">
+                <i class="fas fa-times-circle"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Conditions -->
+          <div class="checkbox-group">
+            <label class="custom-checkbox">
+              <input type="checkbox" formControlName="acceptTerms">
+              <span class="checkmark"></span>
+              <span class="checkbox-label">J'accepte les <a href="#">conditions d'utilisation</a></span>
+            </label>
+            <div class="error-message" *ngIf="partnerAcceptTerms?.invalid && partnerAcceptTerms?.touched">
+              <span>Vous devez accepter les conditions</span>
+            </div>
+          </div>
+
+          <!-- Bouton -->
+          <button type="submit" class="register-btn" [disabled]="partnerForm.invalid || isLoading">
+            <span *ngIf="!isLoading">S'inscrire</span>
+            <span *ngIf="isLoading" class="spinner"></span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Lien vers Login -->
+      <div class="login-link">
+        Vous avez déjà un compte ? <a routerLink="/auth/login">Se connecter</a>
+      </div>
+    </div>
+  </div>
+</div>

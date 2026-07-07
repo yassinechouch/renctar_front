@@ -1,0 +1,91 @@
+// ================= VARIABLES =================
+$gold: #D4AF37;
+$gold-dark: #B4942E;
+$gold-light: #F3E5AB;
+$bg-dark: #0A0A0A;
+$bg-card: #111827;
+$text-light: #CBD5E1;
+$text-muted: #9CA3AF;
+$white: #FFFFFF;
+$border-color: rgba(255, 255, 255, 0.05);
+
+// ================= LAYOUT PRINCIPAL =================
+.partner-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: $bg-dark;
+  color: $white;
+  overflow: hidden;
+}
+
+// ================= MAIN WRAPPER =================
+.main-wrapper {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  padding-top: 0;
+}
+
+// ================= CONTENU PRINCIPAL =================
+.content-area {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  background: #0F0F0F;
+  min-height: calc(100vh - 70px);
+  
+  // Scrollbar personnalisée
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: $gold;
+    border-radius: 10px;
+    
+    &:hover {
+      background: $gold-light;
+    }
+  }
+}
+
+// ================= RESPONSIVE =================
+
+// Tablette
+@media (max-width: 1024px) {
+  .content-area {
+    padding: 1.5rem;
+  }
+}
+
+// Mobile
+@media (max-width: 768px) {
+  .partner-layout {
+    height: 100vh;
+    overflow: hidden;
+  }
+  
+  .main-wrapper {
+    flex-direction: column;
+    overflow: hidden;
+  }
+  
+  .content-area {
+    padding: 1rem;
+    overflow-y: auto;
+    height: calc(100vh - 140px); // Ajuster selon la hauteur de la navbar
+  }
+}
+
+// Petit mobile
+@media (max-width: 480px) {
+  .content-area {
+    padding: 0.8rem;
+  }
+}

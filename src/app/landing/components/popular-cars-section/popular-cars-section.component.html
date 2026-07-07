@@ -1,0 +1,22 @@
+<section class="popular-cars">
+  <div class="container">
+    <h2 class="section-title">Véhicules <span class="gold">populaires</span></h2>
+    <div class="cars-grid">
+      <div class="car-card" *ngFor="let car of popularCars">
+        <div class="car-image">
+          <img [src]="car.image" [alt]="car.name">
+        </div>
+        <div class="car-info">
+          <h3>{{ car.name }}</h3>
+          <p class="price">{{ car.price }} DT <span>/ jour</span></p>
+          <div class="car-details">
+            <span><i class="fas fa-gas-pump"></i> {{ car.fuel }}</span>
+            <span><i class="fas fa-cogs"></i> {{ car.transmission }}</span>
+            <span><i class="fas fa-user-friends"></i> {{ car.seats }} places</span>
+          </div>
+          <a routerLink="/register" class="btn-book">Réserver maintenant</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
